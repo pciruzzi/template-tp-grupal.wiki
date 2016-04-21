@@ -1,0 +1,4 @@
+# Workflow
+La idea del grupo es utilizar un Workflow centralizado donde todos los desarrolladores del equipo se manejen haciendo _commits_ en sus respectivos _working directories_ para luego llevarlo al repositorio compartido almacenado en [GitHub](https://github.com/pciruzzi/template-tp-grupal).
+
+La estrategia de _branching_ utilizada se asemeja a la utilizada por el **Gitflow Workflow**, en la cual se utilizarán 2 branches históricos (**master** y **develop**), cada uno con su respectiva funcionalidad y los **feature branches**. Consideramos que no es necesario la utilización de release y maintenance branches, ya que el tamaño del proyecto no es tan grande como para aprovecha el potencial de todo el Gitflow Workflow.
