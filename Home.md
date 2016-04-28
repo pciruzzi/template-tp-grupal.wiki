@@ -2,9 +2,9 @@
 
 Esta es la Wiki del TP de la materia [75.10] Técnicas de Diseño de la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA).
 
-* Alcalá Santiago, 95.172
-* Ciruzzi Pablo Rodrigo, 95.748
-* Fernández Santiago, 94.489
-* González Sebastian, 90.926
-* Guerini Francisco, 96.034
-* Landino Francisco, 94.475
+* Alcalá, Santiago - _95.172_
+* Ciruzzi, Pablo Rodrigo - _95.748_
+* Fernández, Santiago - _94.489_
+* González, Sebastian - _90.926_
+* Guerini, Francisco - _96.034_
+* Landino, Francisco - _94.475_
