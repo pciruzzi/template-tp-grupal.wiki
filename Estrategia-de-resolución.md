@@ -9,7 +9,7 @@ Cada juego por si mismo es una diferente, ya que cada uno tiene sus propias tran
   Por ejemplo, en el "Open Door", el estado inicial seria tener la llave en el piso y la puerta cerrada y a su vez el estado final es la puerta abierta y la llave recogida.
 
 # Diagrama de clases
-![Diagrama de clases](http://postimg.org/image/s8iev4jpt/)
+http://postimg.org/image/s8iev4jpt/
 
 # Patrones
 
