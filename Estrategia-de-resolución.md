@@ -10,6 +10,8 @@ Cada juego por si mismo es una diferente, ya que cada uno tiene sus propias tran
 
 # Diagrama de clases
 
+![Diagrama de Clases](http://postimg.org/image/s8iev4jpt/)
+
 # Patrones
 
   **Builder**  
