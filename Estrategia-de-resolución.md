@@ -10,7 +10,7 @@ Cada juego por si mismo es una diferente, ya que cada uno tiene sus propias tran
 
 # Diagrama de clases
 
-![Diagrama de Clases](http://postimg.org/image/s8iev4jpt/)
+![](http://postimg.org/image/s8iev4jpt/)
 
 # Patrones
 
@@ -22,6 +22,3 @@ Cada juego por si mismo es una diferente, ya que cada uno tiene sus propias tran
   **State**
   
   Este patrón se presenta de forma fuerte en todo el desarrollo del proyecto. Es claro de reconocer, ya que el comportamiento de los Elementos dentro del juego van variando dependiendo del estado que tienen. Por ejemplo, no se puede tirar al piso un elemento que ya está en el.
-
-
-  **Creación de los juegos (?)**
