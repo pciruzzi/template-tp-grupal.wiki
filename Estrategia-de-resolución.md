@@ -7,7 +7,7 @@ Por ejemplo, en el "Open Door", el estado inicial seria tener la llave en el pis
 Para la parte de la conexión por red, se utilizaron las clases ServerSocket y Socket proveídas por Java. La idea del servidor es tener un Thread principal escuchando los juegos que se quieran cargar al mismo por consola. Cada juego se carga en un puerto distinto. Luego, cada cliente que quiera jugar a ese juego se tendrá que conectar al servidor en el puerto correspondiente, pudiendo jugar simultáneamente más de un jugador a cada juego (Aunque cada uno se encuentre en su propia partida).
 
 # Diagrama de clases
-http://postimg.org/image/s8iev4jpt/
+![](https://github.com/pciruzzi/template-tp-grupal/blob/develop/diagrama%20mejorado.png)
 
 # Patrones
 ### Builder
