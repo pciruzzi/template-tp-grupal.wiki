@@ -16,6 +16,9 @@ Los archivos son generados por fuera de gradle, ya que luego de investigar mucho
 # Diagrama de clases
 ![](https://github.com/pciruzzi/template-tp-grupal/blob/develop/diagrama%20mejorado.png)
 
+### Interpreter
+El patrón se utiliza para ampliar la abstracción de cada juego, asumiendo la responsabilidad de "entender" el contexto del juego y tener poder de decisión sobre los comandos ejecutados por el jugador. Ademas de conocer el "estado" del juego que se requiere para ganar o para perder. La fortaleza de este patrón esta en poder configurar los contextos posibles del juego al momento de crearlo y que toda la responsabilidad ejecutar o no un comando se reduzca a un solo método _interprete()_ el cual devuelve Verdadero si el contexto es favorable o Falso en el caso contrario.
+
 # Patrones
 ### Builder
 Cada juego por si mismo tiene un metodo createGame, el cual es el encargado de construir el objeto, por ejemplo, crea los estados, elementos y las acciones correspondientes a cada uno.
