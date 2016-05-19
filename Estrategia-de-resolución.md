@@ -1,10 +1,17 @@
 # Idea general
-Para resolver el Trabajo Practico se propuso realizar una máquina de estados. Cada juego por si mismo es una diferente, ya que cada uno tiene sus propias transiciones y estados "claves". Para realizar esto, cada elemento tiene un estado y las acciones posibles sobre el, mientras que el estado del juego actual se obtiene armando la combinación de todos los estados de los elementos.
+En la segunda entrega del Trabajo Práctico, decidimos hacer un cambio en el modelo propuesto. Ahora, en vez de trabajar con estados más "globales", tratamos de utilizar estados más atómicos. Decidimos dar este giro ya que veíamos que la implementación que teníamos para la primera entrega no era lo suficientemente flexible como para soportar algunos de los juegos propuestos (Como el Temple Quest) más algunas funcionalidades pedidas en el enunciado y en clase, como lo son la configuración de un juego fácilmente desde un archivo independiente al resto. Veíamos que se podía llegar a tornar en algo inmanejable al tener que toparse con, posiblemente, un número exponencial de estados.
 
-Por ejemplo, en el "Open Door", el estado inicial seria tener la llave en el piso y la puerta cerrada y a su vez el estado final es la puerta abierta y la llave recogida.
+Actualmente, por cómo vimos los juegos, notamos que el factor común eran los contenedores; es decir, elementos que contengan a otros elementos. Partimos de un escenario que contiene todas los posibles _Element_ (Habitaciones, stacks, orillas). Luego, dentro de cada una de ellas habrá una cierta cantidad de _Element_ que pueden contener o no a otros y a los que se les asigna una serie de únicos comandos que pueden interactuar con ese _Element_. Contamos con una lista con características generales obtenidas a partir de las acciones posibles en los juegos de la primera entrega.
+
+Para poder ampliar la funcionalidad de estos comandos se le agregó un _Interpreter_ configurable a cada uno que se le será asignado a la hora de configurar un juego. Dicho _Interpreter_ contiene las reglas/condiciones/eventos que ocasionan que ese comando se pueda realizar o no, ya que el comando no conoce el contexto del juego, sino que éste es seteado a través del _Interpreter_. El mismo también se utiliza para la determinación de ganar o perder un juego a través de cláusulas lógicas que dependen del contexto del juego.
 
 ### Red
 Para la parte de la conexión por red, se utilizaron las clases ServerSocket y Socket proveídas por Java. La idea del servidor es tener un Thread principal escuchando los juegos que se quieran cargar al mismo por consola. Cada juego se carga en un puerto distinto. Luego, cada cliente que quiera jugar a ese juego se tendrá que conectar al servidor en el puerto correspondiente, pudiendo jugar simultáneamente más de un jugador a cada juego (Aunque cada uno se encuentre en su propia partida).
+
+### Jars
+Los .jars creados son 3: uno para el Engine, otro para el Server y otro para el Client. El jar del Server requiere del jar del Engine. En el Engine **no** se encuentran las clases de configuración de los juegos, sino que estos están cada uno en un jar aparte, el cual se elegirá a la hora de ejecutar el Server.
+
+Los archivos son generados por fuera de gradle, ya que luego de investigar mucho, no se logró llegar a ninguna forma de incluirlo dentro del proyecto. Por ello, se decidió hacerlo desde consola, con la forma en que se hace habitualmente con el comando _jar_ de java. Para facilitar dicho proceso se hicieron algunos scripts de forma de generarlos y luego utilizarlos para ejecutar tanto el Server como el Client.
 
 # Diagrama de clases
 ![](https://github.com/pciruzzi/template-tp-grupal/blob/develop/diagrama%20mejorado.png)
@@ -14,4 +21,4 @@ Para la parte de la conexión por red, se utilizaron las clases ServerSocket y S
 Cada juego por si mismo tiene un metodo createGame, el cual es el encargado de construir el objeto, por ejemplo, crea los estados, elementos y las acciones correspondientes a cada uno.
 
 ### State
-Este patrón se presenta de forma fuerte en todo el desarrollo del proyecto. Es claro de reconocer, ya que el comportamiento de los Elementos dentro del juego van variando dependiendo del estado que tienen. Por ejemplo, no se puede tirar al piso un elemento que ya está en el.
+Este patrón se presenta de forma fuerte en todo el desarrollo del proyecto. Es claro de reconocer, ya que el comportamiento de los Elementos dentro del juego van variando dependiendo del estado que tienen. Por ejemplo, no se puede tirar al piso un elemento que ya está en él.
