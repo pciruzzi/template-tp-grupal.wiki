@@ -14,7 +14,7 @@ Los .jars creados son 3: uno para el Engine, otro para el Server y otro para el 
 Los archivos son generados por fuera de gradle, ya que luego de investigar mucho, no se logró llegar a ninguna forma de incluirlo dentro del proyecto. Por ello, se decidió hacerlo desde consola, con la forma en que se hace habitualmente con el comando _jar_ de java. Para facilitar dicho proceso se hicieron algunos scripts de forma de generarlos y luego utilizarlos para ejecutar tanto el Server como el Client.
 
 # Diagrama de clases
-![](https://github.com/pciruzzi/template-tp-grupal/blob/develop/diagrama%20mejorado.png)
+![](https://github.com/pciruzzi/template-tp-grupal/blob/master/Diagrama%20de%20Clases%20(2).png)
 
 # Patrones
 ### Interpreter
