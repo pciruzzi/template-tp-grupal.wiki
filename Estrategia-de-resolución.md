@@ -16,12 +16,12 @@ Los archivos son generados por fuera de gradle, ya que luego de investigar mucho
 # Diagrama de clases
 ![](https://github.com/pciruzzi/template-tp-grupal/blob/develop/diagrama%20mejorado.png)
 
-### Interpreter
-El patrón se utiliza para ampliar la abstracción de cada juego, asumiendo la responsabilidad de "entender" el contexto del juego y tener poder de decisión sobre los comandos ejecutados por el jugador. Ademas de conocer el "estado" del juego que se requiere para ganar o para perder. La fortaleza de este patrón esta en poder configurar los contextos posibles del juego al momento de crearlo y que toda la responsabilidad ejecutar o no un comando se reduzca a un solo método _interprete()_ el cual devuelve Verdadero si el contexto es favorable o Falso en el caso contrario.
-
 # Patrones
-### Builder
-Cada juego por si mismo tiene un metodo createGame, el cual es el encargado de construir el objeto, por ejemplo, crea los estados, elementos y las acciones correspondientes a cada uno.
+### Interpreter
+El patrón se utiliza para ampliar la abstracción de cada juego, asumiendo la responsabilidad de "entender" el contexto del juego y tener poder de decisión sobre los comandos ejecutados por el jugador. Además de conocer el "estado" del juego que se requiere para ganar o para perder. La fortaleza de este patrón está en poder configurar los contextos posibles del juego al momento de crearlo y que toda la responsabilidad ejecutar o no un comando se reduzca a un solo método _interpret()_ el cual devuelve Verdadero si el contexto es favorable o Falso en caso contrario.
 
 ### State
 Este patrón se presenta de forma fuerte en todo el desarrollo del proyecto. Es claro de reconocer, ya que el comportamiento de los Elementos dentro del juego van variando dependiendo del estado que tienen. Por ejemplo, no se puede tirar al piso un elemento que ya está en él.
+
+### Facade
+Se identifica la utilización de este patrón en el GameDriver, ya que provee una _fachada_ para poder interactuar con el Engine y por lo tanto con el Game, de una manera "controlada" y sólo a través de la interfaz que ésta provee.
