@@ -1,0 +1,11 @@
+Luego de la primer versión de este escenario planteado a nuestro modelo, se propuso realizar este otro escenario que si bien es similar, pero tiene algunas diferencias importantes.
+La primera es el tema del multijugador. Para cumplir con esto, se usan threads para cada una de las distintas conexiones con los distintos clientes. Los eventos que se van recibiendo de cada hilo, se van agregando en una cola multihilo que los maneja. Esta cola, es una cola concurrente donde se controla el acceso a la misma para que solo pueda ser utilizada por un hilo a la vez.
+A su vez, la respuesta que se le envía a cada cliente, depende del evento ocurrido. Por ej: si el player 1 realiza una acción, le llega la respuesta de ella, pero a los demas players solo les llega la acción que el player 1 realizó.
+
+La segunda es el paso del tiempo. En esta iteración se pidió que el modelo vaya cambiando de estado con el tiempo, más específicamente, el personaje “Bibliotecario” tenía que moverse por el escenario de forma aleatoria y automática.
+Esto se realizó teniendo un thread aparte que maneja el tiempo, donde después de una determinada cantidad de tiempo, ocurre una "interrupción" en el programa y se encola ese evento pedido utilizando un "ITimeCommand".
+
+En cuanto a las situaciones random que ocurren a través del tiempo, se utilizó un "ITimeCommand" que cada tras una determinada cantidad de tiempo se realice la acción correspondiente cuyo resultado es aleatorio. En este caso particular, el Bibliotecario tiene que elegir uno de los objetos que tiene alrededor, con un "Objective element" valido para moverse a alguna habitación contigua.
+
+Finalmente para la realización de los tests de las cuestiones random y la simulación del paso del tiempo, se realizaron "Mocks" de los objetos correspondientes para probar que el escenario planteado en el test sea siempre correcto. Caso contrario, el problema que íbamos a tener es que los tests con acciones aleatorias dentro del escenario planteado, puedan pasar, o no, según el azar a la habitación que quisiéramos en el test. O mismo se iba a tener que obligar a los tests a hacer un "sleep" para esperar que ocurra la acción y luego validar lo que corresponda.
+
